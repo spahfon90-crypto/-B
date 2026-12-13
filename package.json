@@ -1,0 +1,14 @@
+{
+  "name": "dalil-alhisabat",
+  "version": "1.0.0",
+  "description": "تطبيق دليل الحسابات - الاسم والعمليات والمبلغ",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "echo 'Static build ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
