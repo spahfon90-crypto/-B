@@ -16,63 +16,246 @@
       padding: 0;
       background-color: #f6f4f0;
       color: #1f2421;
-      padding-bottom: 130px;
+      padding-bottom: 120px;
+      overflow-x: hidden;
     }
 
+    /* شاشة قفل كلمة المرور */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #1b4332, #4a3525);
+      z-index: 5000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border-top: 6px solid #1b4332;
+    }
+
+    .lock-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1b4332;
+      margin-bottom: 6px;
+    }
+
+    .lock-sub {
+      font-size: 13px;
+      color: #6c757d;
+      margin-bottom: 16px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 3px;
+      border: 2px solid #d5cbc0;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* الشريط العلوي */
     header {
       background: linear-gradient(135deg, #1b4332, #6f4e37);
       color: #ffffff;
-      padding: 14px 16px;
+      padding: 13px 14px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
-    .back-btn {
-      background: rgba(255,255,255,0.25);
-      border: 1px solid rgba(255,255,255,0.4);
+    .icon-btn {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.38);
       color: #ffffff;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .app-title {
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    .menu-btn {
-      background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #ffffff;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* القائمة الجانبية للتصنيفات */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 800;
+      display: none;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -290px;
+      width: 280px;
+      max-width: 82vw;
+      height: 100%;
+      background: #ffffff;
+      z-index: 900;
+      box-shadow: -4px 0 18px rgba(0,0,0,0.25);
+      transition: right 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #1b4332, #6f4e37);
+      color: #ffffff;
+      padding: 16px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .drawer-body {
+      padding: 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-section-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #6f4e37;
+      margin: 8px 0 6px;
+    }
+
+    .cat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #e4dcd3;
+      background: #faf8f5;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .cat-item.active {
+      background: #e6f2ec;
+      border-color: #1b4332;
+      color: #1b4332;
+    }
+
+    .cat-badge {
+      background: #f4ece4;
+      color: #6f4e37;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .add-cat-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .add-cat-row input {
+      flex: 1;
+      padding: 9px 10px;
+      border: 1px solid #c5b9ac;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .add-cat-row button {
+      background: #1b4332;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* شريط التنقل السريع بين التصنيفات مع دعم السحب */
+    .cat-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 12px 2px;
+      scrollbar-width: none;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      background: #ffffff;
+      color: #4a3525;
+      border: 1px solid #d5cbc0;
+      padding: 6px 13px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background: #1b4332;
+      color: #ffffff;
+      border-color: #1b4332;
     }
 
     .search-box {
-      padding: 10px 12px;
-      background: #f6f4f0;
+      padding: 9px 12px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border: 1px solid #d5cbc0;
       border-radius: 10px;
       font-size: 15px;
@@ -134,6 +317,16 @@
       word-break: break-word;
     }
 
+    .col-cat-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: #6f4e37;
+      background: #f4ece4;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
     .col-ops {
       text-align: center;
     }
@@ -167,6 +360,7 @@
     .credit { color: #2b9348; }
     .neutral { color: #6c757d; }
 
+    /* تفاصيل الحساب */
     .account-banner {
       background: #ffffff;
       margin: 10px 12px;
@@ -176,10 +370,28 @@
       border-right: 5px solid #6f4e37;
     }
 
+    .acc-cat-select-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .acc-cat-select-row select {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfc4b8;
+      background: #faf8f5;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     .banner-stats {
       display: flex;
       justify-content: space-between;
-      margin-top: 8px;
+      margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed #dfd6cc;
       font-size: 14px;
@@ -216,6 +428,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .tx-note {
@@ -229,8 +442,20 @@
       color: #6c757d;
     }
 
+    .tx-running {
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 4px;
+      color: #4a3525;
+      background: #f6f4f0;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
     .tx-right {
       text-align: left;
+      flex-shrink: 0;
     }
 
     .tx-amount {
@@ -262,61 +487,20 @@
       cursor: pointer;
     }
 
-    .fab {
-      position: fixed;
-      bottom: 78px;
-      left: 16px;
-      background: #1b4332;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      padding: 0 22px;
-      height: 54px;
-      border-radius: 27px;
-      font-size: 17px;
-      font-weight: bold;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-      cursor: pointer;
-      z-index: 200;
-    }
-
-    .bottom-summary {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 2px solid #6f4e37;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 6px;
-      z-index: 150;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
-    }
-
-    .sum-item {
-      text-align: center;
-      flex: 1;
-    }
-
-    .sum-label {
-      font-size: 12px;
-      color: #6c757d;
-      display: block;
-    }
-
-    .sum-val {
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .inline-add-box {
+    /* شاشة الإضافة المستقلة (تخفي الخلفية حتى لا يتشتت الذهن) */
+    .standalone-screen {
       display: none;
+      padding: 14px 12px 30px;
+    }
+
+    .panel-card {
       background: #ffffff;
-      margin: 10px 12px;
-      padding: 16px;
+      max-width: 460px;
+      margin: 0 auto;
       border-radius: 14px;
-      border: 2px solid #1b4332;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      padding: 18px 16px;
+      border-top: 6px solid #1b4332;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
 
     .panel-header {
@@ -325,19 +509,19 @@
       align-items: center;
       margin-bottom: 14px;
       border-bottom: 1px solid #dfd6cc;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
 
     .panel-title {
       font-weight: bold;
-      font-size: 17px;
+      font-size: 18px;
       color: #1b4332;
     }
 
     .close-btn {
       background: #f2f2f2;
       border: 1px solid #ccc;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: bold;
@@ -346,7 +530,7 @@
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
@@ -357,7 +541,8 @@
       color: #6f4e37;
     }
 
-    .form-group input {
+    .form-group input,
+    .form-group select {
       width: 100%;
       padding: 11px;
       border: 1px solid #bbb;
@@ -413,31 +598,95 @@
       color: #2b9348;
     }
 
+    .save-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .submit-btn {
-      width: 100%;
-      padding: 13px;
+      flex: 1;
+      padding: 13px 10px;
       background: #1b4332;
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 6px;
+    }
+
+    .submit-add-btn {
+      flex: 1;
+      padding: 13px 10px;
+      background: #6f4e37;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .tools-list button {
       width: 100%;
       padding: 13px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       border: 1px solid #dfd6cc;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #f4ece4;
       color: #1f2421;
       font-weight: bold;
       text-align: right;
       cursor: pointer;
       font-size: 14px;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 76px;
+      left: 16px;
+      background: #1b4332;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 0 22px;
+      height: 52px;
+      border-radius: 26px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    .bottom-summary {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 2px solid #6f4e37;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px;
+      z-index: 150;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    }
+
+    .sum-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .sum-label {
+      font-size: 12px;
+      color: #6c757d;
+      display: block;
+    }
+
+    .sum-val {
+      font-size: 15px;
+      font-weight: bold;
     }
 
     .empty-box {
@@ -471,62 +720,132 @@
 </head>
 <body>
 
+  <!-- شاشة قفل كلمة المرور -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-title">🔒 دليل الحسابات</div>
+      <div class="lock-sub">أدخل كلمة المرور لفتح التطبيق</div>
+      <input type="password" id="unlockPinInput" class="lock-input" placeholder="••••" />
+      <button type="button" class="submit-btn" id="unlockBtn">دخول</button>
+      <div id="lockError" style="color:#c1121f; font-size:13px; margin-top:8px; font-weight:bold;"></div>
+    </div>
+  </div>
+
+  <!-- غطاء القائمة الجانبية -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- القائمة الجانبية للتصنيفات -->
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <span>🗂️ التصنيفات</span>
+      <button type="button" class="close-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section-title">التنقل حسب التصنيف</div>
+      <div id="drawerCategoriesList"></div>
+
+      <div class="drawer-section-title">إضافة تصنيف جديد</div>
+      <div class="add-cat-row">
+        <input type="text" id="newCategoryInput" placeholder="اسم التصنيف..." />
+        <button type="button" id="addCategoryBtn">+ إضافة</button>
+      </div>
+    </div>
+  </aside>
+
   <div class="status-banner" id="statusBanner"></div>
 
   <header>
     <div class="header-left">
-      <button type="button" class="back-btn hidden" id="backBtn">➔ رجوع</button>
+      <button type="button" class="icon-btn" id="drawerOpenBtn">☰ التصنيفات</button>
+      <button type="button" class="icon-btn hidden" id="backBtn">➔ رجوع</button>
       <div class="app-title" id="headerTitle">📒 دليل الحسابات</div>
     </div>
-    <button type="button" class="menu-btn" id="toolsToggleBtn">⚙️ النسخ والتصدير</button>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="toolsToggleBtn">⚙️ النسخ والأمان</button>
+    </div>
   </header>
 
-  <div class="inline-add-box" id="inlineAddBox">
-    <div class="panel-header">
-      <span class="panel-title" id="addModalTitle">إضافة عملية</span>
-      <button type="button" class="close-btn" id="closeAddBtn">إلغاء ✕</button>
-    </div>
-    <div class="form-group">
-      <label>الاسم</label>
-      <input type="text" id="accNameInput" placeholder="اكتب الاسم هنا..." />
-      <div class="quick-names" id="quickNamesBox"></div>
-    </div>
-    <div class="form-group">
-      <label>نوع العملية</label>
-      <div class="type-selector">
-        <button type="button" class="type-option selected-debit" id="optDebit">عليه (لك)</button>
-        <button type="button" class="type-option" id="optCredit">له (عليك)</button>
+  <!-- شاشة الإضافة المستقلة (تظهر لوحدها بدون قوائم تحتها) -->
+  <section class="standalone-screen" id="addScreen">
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-title" id="addModalTitle">إضافة عملية</span>
+        <button type="button" class="close-btn" id="closeAddBtn">إلغاء ✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="accNameInput" placeholder="اكتب الاسم هنا..." />
+        <div class="quick-names" id="quickNamesBox"></div>
+      </div>
+
+      <div class="form-group">
+        <label>التصنيف</label>
+        <select id="txCategorySelect"></select>
+      </div>
+
+      <div class="form-group">
+        <label>نوع العملية</label>
+        <div class="type-selector">
+          <button type="button" class="type-option selected-debit" id="optDebit">عليه (لك)</button>
+          <button type="button" class="type-option" id="optCredit">له (عليك)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>المبلغ</label>
+        <input type="text" id="amountInput" placeholder="0" inputmode="decimal" />
+      </div>
+
+      <div class="form-group">
+        <label>البيان / التفاصيل</label>
+        <input type="text" id="noteInput" placeholder="مثال: فاتورة، دفعة، رصيد..." />
+      </div>
+
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="date" id="dateInput" />
+      </div>
+
+      <div class="save-actions-row">
+        <button type="button" class="submit-btn" id="saveTxBtn">✅ حفظ العملية</button>
+        <button type="button" class="submit-add-btn" id="saveAndAddBtn">➕ حفظ وإضافة عملية</button>
       </div>
     </div>
-    <div class="form-group">
-      <label>المبلغ</label>
-      <input type="text" id="amountInput" placeholder="0" inputmode="decimal" />
-    </div>
-    <div class="form-group">
-      <label>البيان / التفاصيل</label>
-      <input type="text" id="noteInput" placeholder="مثال: فاتورة، دفعة، رصيد..." />
-    </div>
-    <div class="form-group">
-      <label>التاريخ</label>
-      <input type="date" id="dateInput" />
-    </div>
-    <button type="button" class="submit-btn" id="saveTxBtn">✅ حفظ العملية</button>
-  </div>
+  </section>
 
-  <div class="inline-add-box" id="inlineToolsBox" style="border-color:#6f4e37;">
-    <div class="panel-header">
-      <span class="panel-title" style="color:#6f4e37;">إدارة البيانات والتقارير</span>
-      <button type="button" class="close-btn" id="closeToolsBtn">إغلاق ✕</button>
-    </div>
-    <div class="tools-list">
-      <button type="button" id="exportCsvBtn">📊 تصدير جميع العمليات إلى ملف Excel (CSV)</button>
-      <button type="button" id="backupJsonBtn">💾 حفظ نسخة احتياطية (ملف JSON)</button>
-      <button type="button" id="restoreTriggerBtn">📂 استعادة نسخة احتياطية</button>
-      <input type="file" id="restoreFile" accept=".json,application/json,text/plain" style="display:none" />
-    </div>
-  </div>
+  <!-- شاشة النسخ الاحتياطي وكلمة المرور -->
+  <section class="standalone-screen" id="toolsScreen">
+    <div class="panel-card" style="border-top-color:#6f4e37;">
+      <div class="panel-header">
+        <span class="panel-title" style="color:#6f4e37;">النسخ الاحتياطي وكلمة المرور</span>
+        <button type="button" class="close-btn" id="closeToolsBtn">رجوع ✕</button>
+      </div>
 
-  <div id="homeView">
+      <div class="tools-list">
+        <button type="button" id="backupJsonBtn">💾 حفظ نسخة احتياطية (ملف JSON)</button>
+        <button type="button" id="restoreTriggerBtn">📂 استعادة نسخة احتياطية (JSON)</button>
+        <button type="button" id="exportCsvBtn">📊 تصدير جميع العمليات إلى Excel (CSV)</button>
+        <input type="file" id="restoreFile" accept=".json,application/json,text/plain" style="display:none" />
+      </div>
+
+      <hr style="border:none; border-top:1px dashed #dfd6cc; margin:14px 0;" />
+
+      <div class="form-group">
+        <label>🔐 كلمة مرور التطبيق (اتركها فارغة لإلغاء القفل)</label>
+        <input type="password" id="pinSettingInput" placeholder="أدخل كلمة المرور الجديدة..." />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="submit-btn" id="savePinBtn">حفظ كلمة المرور</button>
+        <button type="button" class="close-btn" id="clearPinBtn" style="padding:12px;">إلغاء القفل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الشاشة الرئيسية -->
+  <main id="homeView">
+    <div class="cat-strip" id="categoryTabsStrip"></div>
+
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="🔍 ابحث بالاسم..." />
     </div>
@@ -539,16 +858,24 @@
       </div>
       <div id="accountsTableBody"></div>
     </div>
-  </div>
+  </main>
 
-  <div id="accountView" class="hidden">
+  <!-- شاشة تفاصيل الحساب -->
+  <section id="accountView" class="hidden">
     <div class="account-banner">
       <div style="font-size:18px; font-weight:bold; color:#1b4332;" id="accViewName"></div>
+
+      <div class="acc-cat-select-row">
+        <span>التصنيف:</span>
+        <select id="accountCategorySelect"></select>
+      </div>
+
       <div class="banner-stats">
         <span class="debit" id="accViewDebit">عليه: 0</span>
         <span class="credit" id="accViewCredit">له: 0</span>
         <span id="accViewNet">الصافي: 0</span>
       </div>
+
       <div class="banner-actions">
         <button type="button" class="action-btn" style="background:#25D366;" id="shareWaBtn">📤 مشاركة واتساب</button>
         <button type="button" class="action-btn" style="background:#b02a37;" id="delAccBtn">🗑️ حذف الحساب</button>
@@ -556,7 +883,7 @@
     </div>
 
     <div class="tx-list" id="txListContainer"></div>
-  </div>
+  </section>
 
   <button type="button" class="fab" id="fabBtn">+ إضافة</button>
 
@@ -577,29 +904,63 @@
 
   <script>
     (function() {
+      var STORAGE_KEY = 'dalil_hisabat_v7_data';
+      var CAT_KEY = 'dalil_hisabat_v7_cats';
+      var ACC_CAT_KEY = 'dalil_hisabat_v7_acc_cats';
+      var PIN_KEY = 'dalil_hisabat_v7_pin';
+
       var transactions = [];
+      var categories = ['الكل', 'عام', 'عملاء', 'موردون'];
+      var accountCategories = {};
+      var activeCategory = 'الكل';
       var currentAccount = null;
       var selectedType = 'debit';
+      var currentScreen = 'home'; // 'home' | 'account' | 'add' | 'tools'
+      var appPin = '';
 
-      function readStoredData() {
+      function loadAll() {
         try {
-          var saved = window.localStorage.getItem('dalil_hisabat_apk');
-          if (saved) {
-            var arr = JSON.parse(saved);
-            if (Array.isArray(arr)) transactions = arr;
+          var t = localStorage.getItem(STORAGE_KEY);
+          if (t) {
+            var pT = JSON.parse(t);
+            if (Array.isArray(pT)) transactions = pT;
           }
+        } catch (e) {}
+
+        try {
+          var c = localStorage.getItem(CAT_KEY);
+          if (c) {
+            var pC = JSON.parse(c);
+            if (Array.isArray(pC) && pC.length > 0) {
+              if (pC.indexOf('الكل') === -1) pC.unshift('الكل');
+              categories = pC;
+            }
+          }
+        } catch (e) {}
+
+        try {
+          var ac = localStorage.getItem(ACC_CAT_KEY);
+          if (ac) {
+            var pAc = JSON.parse(ac);
+            if (pAc && typeof pAc === 'object') accountCategories = pAc;
+          }
+        } catch (e) {}
+
+        try {
+          appPin = localStorage.getItem(PIN_KEY) || '';
         } catch (e) {}
       }
 
-      function writeStoredData() {
+      function saveAll() {
         try {
-          window.localStorage.setItem('dalil_hisabat_apk', JSON.stringify(transactions));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+          localStorage.setItem(CAT_KEY, JSON.stringify(categories));
+          localStorage.setItem(ACC_CAT_KEY, JSON.stringify(accountCategories));
         } catch (e) {}
       }
 
       function showBanner(text, isError) {
         var b = document.getElementById('statusBanner');
-        if (!b) return;
         b.textContent = text;
         b.style.display = 'block';
         b.style.background = isError ? '#fde8e8' : '#e2f5e9';
@@ -607,18 +968,18 @@
         b.style.borderColor = isError ? '#f5c2c7' : '#a3d9b8';
         setTimeout(function() {
           b.style.display = 'none';
-        }, 2800);
+        }, 2500);
       }
 
-      function parseArabicOrEnglishNumber(val) {
+      function parseNum(val) {
         if (val === null || val === undefined) return NaN;
         var str = String(val).trim();
         if (!str) return NaN;
-        var arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-        var persianNums = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+        var ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+        var fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
         for (var i = 0; i < 10; i++) {
-          str = str.split(arabicNums[i]).join(String(i));
-          str = str.split(persianNums[i]).join(String(i));
+          str = str.split(ar[i]).join(String(i));
+          str = str.split(fa[i]).join(String(i));
         }
         str = str.replace(/[٬،,\s]/g, '').replace(/[٫]/g, '.');
         return Number(str);
@@ -630,20 +991,76 @@
         return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
       }
 
+      function formatSignedBalance(net) {
+        var absVal = formatNum(Math.abs(net));
+        if (net > 0) return absVal + ' (عليه)';
+        if (net < 0) return absVal + ' (له)';
+        return '0 (متوازن)';
+      }
+
       function getTodayDate() {
         var d = new Date();
-        var month = '' + (d.getMonth() + 1);
-        var day = '' + d.getDate();
-        var year = d.getFullYear();
-        if (month.length < 2) month = '0' + month;
-        if (day.length < 2) day = '0' + day;
-        return [year, month, day].join('-');
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
       }
 
       function escapeHtml(text) {
         var div = document.createElement('div');
         div.appendChild(document.createTextNode(String(text || '')));
         return div.innerHTML;
+      }
+
+      function getAccountCategory(accName) {
+        return accountCategories[accName] || 'عام';
+      }
+
+      function setAccountCategory(accName, catName) {
+        accountCategories[accName] = catName;
+        saveAll();
+      }
+
+      function switchScreen(screenName) {
+        currentScreen = screenName;
+        var homeView = document.getElementById('homeView');
+        var accountView = document.getElementById('accountView');
+        var addScreen = document.getElementById('addScreen');
+        var toolsScreen = document.getElementById('toolsScreen');
+        var fabBtn = document.getElementById('fabBtn');
+        var backBtn = document.getElementById('backBtn');
+        var titleEl = document.getElementById('headerTitle');
+
+        homeView.classList.add('hidden');
+        accountView.classList.add('hidden');
+        addScreen.style.display = 'none';
+        toolsScreen.style.display = 'none';
+        fabBtn.classList.add('hidden');
+        backBtn.classList.add('hidden');
+
+        if (screenName === 'home') {
+          homeView.classList.remove('hidden');
+          fabBtn.classList.remove('hidden');
+          titleEl.textContent = activeCategory === 'الكل' ? '📒 دليل الحسابات' : '📒 ' + activeCategory;
+          renderCategories();
+          renderHome();
+        } else if (screenName === 'account') {
+          accountView.classList.remove('hidden');
+          fabBtn.classList.remove('hidden');
+          backBtn.classList.remove('hidden');
+          titleEl.textContent = 'العمليات';
+          renderAccountView(currentAccount);
+        } else if (screenName === 'add') {
+          addScreen.style.display = 'block';
+          backBtn.classList.remove('hidden');
+          titleEl.textContent = 'إضافة عملية';
+        } else if (screenName === 'tools') {
+          toolsScreen.style.display = 'block';
+          backBtn.classList.remove('hidden');
+          titleEl.textContent = 'النسخ والأمان';
+          document.getElementById('pinSettingInput').value = appPin || '';
+        }
+
+        window.scrollTo(0, 0);
       }
 
       function updateBottomSummary() {
@@ -662,10 +1079,62 @@
         netEl.className = 'sum-val ' + (net > 0 ? 'debit' : net < 0 ? 'credit' : '');
       }
 
+      function renderCategories() {
+        var strip = document.getElementById('categoryTabsStrip');
+        var drawerList = document.getElementById('drawerCategoriesList');
+        var txSelect = document.getElementById('txCategorySelect');
+
+        strip.innerHTML = '';
+        drawerList.innerHTML = '';
+        txSelect.innerHTML = '';
+
+        var accCatMap = {};
+        for (var i = 0; i < transactions.length; i++) {
+          var acc = transactions[i].account;
+          accCatMap[acc] = getAccountCategory(acc);
+        }
+
+        for (var c = 0; c < categories.length; c++) {
+          (function(cat) {
+            var count = 0;
+            var keys = Object.keys(accCatMap);
+            for (var k = 0; k < keys.length; k++) {
+              if (cat === 'الكل' || accCatMap[keys[k]] === cat) count++;
+            }
+
+            var tab = document.createElement('button');
+            tab.type = 'button';
+            tab.className = 'cat-tab' + (activeCategory === cat ? ' active' : '');
+            tab.textContent = cat + ' (' + count + ')';
+            tab.addEventListener('click', function() {
+              activeCategory = cat;
+              switchScreen('home');
+            });
+            strip.appendChild(tab);
+
+            var dItem = document.createElement('div');
+            dItem.className = 'cat-item' + (activeCategory === cat ? ' active' : '');
+            dItem.innerHTML = '<span>' + escapeHtml(cat) + '</span><span class="cat-badge">' + count + '</span>';
+            dItem.addEventListener('click', function() {
+              activeCategory = cat;
+              closeDrawer();
+              switchScreen('home');
+            });
+            drawerList.appendChild(dItem);
+
+            if (cat !== 'الكل') {
+              var opt = document.createElement('option');
+              opt.value = cat;
+              opt.textContent = cat;
+              txSelect.appendChild(opt);
+            }
+          })(categories[c]);
+        }
+      }
+
       function renderHome() {
         var tbody = document.getElementById('accountsTableBody');
-        var queryEl = document.getElementById('searchInput');
-        var query = queryEl ? queryEl.value.trim().toLowerCase() : '';
+        var query = document.getElementById('searchInput').value.trim().toLowerCase();
         tbody.innerHTML = '';
 
         var map = {};
@@ -682,11 +1151,13 @@
         }
 
         var names = Object.keys(map).filter(function(n) {
-          return n.toLowerCase().indexOf(query) !== -1;
+          var matchSearch = n.toLowerCase().indexOf(query) !== -1;
+          var matchCat = (activeCategory === 'الكل') || (getAccountCategory(n) === activeCategory);
+          return matchSearch && matchCat;
         });
 
         if (names.length === 0) {
-          tbody.innerHTML = '<div class="empty-box">لا توجد أسماء مسجلة حالياً.<br>اضغط على زر <b>(+ إضافة)</b> بالأسفل للبدء.</div>';
+          tbody.innerHTML = '<div class="empty-box">لا توجد أسماء في هذا التصنيف حالياً.<br>اضغط على زر <b>(+ إضافة)</b> بالأسفل للبدء.</div>';
           return;
         }
 
@@ -696,15 +1167,17 @@
             var net = info.debit - info.credit;
             var colorClass = net > 0 ? 'debit' : net < 0 ? 'credit' : 'neutral';
             var statusLabel = net > 0 ? 'عليه (لك)' : net < 0 ? 'له (عليك)' : 'متوازن';
+            var catLabel = getAccountCategory(accName);
 
             var row = document.createElement('div');
             row.className = 'grid-row';
             row.addEventListener('click', function() {
-              openAccount(accName);
+              currentAccount = accName;
+              switchScreen('account');
             });
 
             row.innerHTML =
-              '<div class="col-name">' + escapeHtml(accName) + '</div>' +
+              '<div class="col-name">' + escapeHtml(accName) + '<span class="col-cat-tag">' + escapeHtml(catLabel) + '</span></div>' +
               '<div class="col-ops"><span class="ops-pill">' + info.count + '</span></div>' +
               '<div class="col-amount ' + colorClass + '">' +
                 formatNum(Math.abs(net)) +
@@ -721,33 +1194,57 @@
         var listEl = document.getElementById('txListContainer');
         listEl.innerHTML = '';
 
+        var catSel = document.getElementById('accountCategorySelect');
+        catSel.innerHTML = '';
+        for (var c = 0; c < categories.length; c++) {
+          if (categories[c] === 'الكل') continue;
+          var o = document.createElement('option');
+          o.value = categories[c];
+          o.textContent = categories[c];
+          if (getAccountCategory(accName) === categories[c]) o.selected = true;
+          catSel.appendChild(o);
+        }
+
         var accTxs = transactions.filter(function(t) {
           return t.account === accName;
         });
 
         var debit = 0;
         var credit = 0;
+        var runningList = [];
+        var runningNet = 0;
+
         for (var i = 0; i < accTxs.length; i++) {
           var amt = Number(accTxs[i].amount) || 0;
-          if (accTxs[i].type === 'debit') debit += amt;
-          else credit += amt;
+          if (accTxs[i].type === 'debit') {
+            debit += amt;
+            runningNet += amt;
+          } else {
+            credit += amt;
+            runningNet -= amt;
+          }
+          runningList.push({
+            tx: accTxs[i],
+            balanceAfter: runningNet
+          });
         }
 
         var net = debit - credit;
         document.getElementById('accViewDebit').textContent = 'عليه: ' + formatNum(debit);
         document.getElementById('accViewCredit').textContent = 'له: ' + formatNum(credit);
         var netEl = document.getElementById('accViewNet');
-        netEl.textContent = 'الصافي: ' + formatNum(Math.abs(net)) + (net > 0 ? ' (عليه)' : net < 0 ? ' (له)' : '');
+        netEl.textContent = 'الصافي: ' + formatSignedBalance(net);
         netEl.className = net > 0 ? 'debit' : net < 0 ? 'credit' : 'neutral';
 
-        if (accTxs.length === 0) {
+        if (runningList.length === 0) {
           listEl.innerHTML = '<div class="empty-box" style="border-radius:10px; border-top:1px solid #dfd6cc;">لا توجد عمليات لهذا الاسم.</div>';
           return;
         }
 
-        var sorted = accTxs.slice().reverse();
-        for (var j = 0; j < sorted.length; j++) {
-          (function(tx) {
+        var reversed = runningList.slice().reverse();
+        for (var j = 0; j < reversed.length; j++) {
+          (function(item) {
+            var tx = item.tx;
             var isDebit = tx.type === 'debit';
             var card = document.createElement('div');
             card.className = 'tx-card';
@@ -755,7 +1252,8 @@
             var leftDiv = document.createElement('div');
             leftDiv.innerHTML =
               '<div class="tx-note">' + escapeHtml(tx.note || 'بدون بيان') + '</div>' +
-              '<div class="tx-date">📅 ' + escapeHtml(tx.date) + '</div>';
+              '<div class="tx-date">📅 ' + escapeHtml(tx.date) + '</div>' +
+              '<div class="tx-running">الرصيد: ' + escapeHtml(formatSignedBalance(item.balanceAfter)) + '</div>';
 
             var rightDiv = document.createElement('div');
             rightDiv.className = 'tx-right';
@@ -768,10 +1266,8 @@
             delBtn.className = 'del-tx-btn';
             delBtn.textContent = 'حذف';
             delBtn.addEventListener('click', function() {
-              transactions = transactions.filter(function(item) {
-                return item.id !== tx.id;
-              });
-              writeStoredData();
+              transactions = transactions.filter(function(x) { return x.id !== tx.id; });
+              saveAll();
               updateBottomSummary();
               renderAccountView(accName);
               showBanner('تم حذف العملية', false);
@@ -781,26 +1277,8 @@
             card.appendChild(leftDiv);
             card.appendChild(rightDiv);
             listEl.appendChild(card);
-          })(sorted[j]);
+          })(reversed[j]);
         }
-      }
-
-      function openAccount(accName) {
-        currentAccount = accName;
-        document.getElementById('homeView').classList.add('hidden');
-        document.getElementById('accountView').classList.remove('hidden');
-        document.getElementById('backBtn').classList.remove('hidden');
-        document.getElementById('headerTitle').textContent = 'العمليات';
-        renderAccountView(accName);
-      }
-
-      function goHome() {
-        currentAccount = null;
-        document.getElementById('accountView').classList.add('hidden');
-        document.getElementById('homeView').classList.remove('hidden');
-        document.getElementById('backBtn').classList.add('hidden');
-        document.getElementById('headerTitle').textContent = '📒 دليل الحسابات';
-        renderHome();
       }
 
       function selectType(type) {
@@ -812,13 +1290,11 @@
       function renderQuickNames() {
         var box = document.getElementById('quickNamesBox');
         box.innerHTML = '';
-        var uniqueNames = [];
+        var unique = [];
         for (var i = 0; i < transactions.length; i++) {
-          if (uniqueNames.indexOf(transactions[i].account) === -1) {
-            uniqueNames.push(transactions[i].account);
-          }
+          if (unique.indexOf(transactions[i].account) === -1) unique.push(transactions[i].account);
         }
-        for (var j = 0; j < uniqueNames.length; j++) {
+        for (var j = 0; j < unique.length; j++) {
           (function(nameStr) {
             var chip = document.createElement('button');
             chip.type = 'button';
@@ -826,22 +1302,27 @@
             chip.textContent = nameStr;
             chip.addEventListener('click', function() {
               document.getElementById('accNameInput').value = nameStr;
+              document.getElementById('txCategorySelect').value = getAccountCategory(nameStr);
             });
             box.appendChild(chip);
-          })(uniqueNames[j]);
+          })(unique[j]);
         }
       }
 
-      function openAddBox() {
-        document.getElementById('inlineToolsBox').style.display = 'none';
+      function openAddScreen() {
+        renderCategories();
         renderQuickNames();
 
         var nameInput = document.getElementById('accNameInput');
-        if (currentAccount) {
+        var catSelect = document.getElementById('txCategorySelect');
+
+        if (currentScreen === 'account' && currentAccount) {
           nameInput.value = currentAccount;
+          catSelect.value = getAccountCategory(currentAccount);
           document.getElementById('addModalTitle').textContent = 'إضافة عملية لـ: ' + currentAccount;
         } else {
           nameInput.value = '';
+          catSelect.value = (activeCategory !== 'الكل') ? activeCategory : 'عام';
           document.getElementById('addModalTitle').textContent = 'إضافة عملية جديدة';
         }
 
@@ -849,24 +1330,13 @@
         document.getElementById('noteInput').value = '';
         document.getElementById('dateInput').value = getTodayDate();
         selectType('debit');
-
-        var box = document.getElementById('inlineAddBox');
-        box.style.display = 'block';
-        try {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        } catch (e) {
-          window.scrollTo(0, 0);
-        }
+        switchScreen('add');
       }
 
-      function closeAddBox() {
-        document.getElementById('inlineAddBox').style.display = 'none';
-      }
-
-      function saveTransaction() {
+      function handleSave(keepOpenForNext) {
         var account = document.getElementById('accNameInput').value.trim();
-        var rawAmount = document.getElementById('amountInput').value;
-        var amount = parseArabicOrEnglishNumber(rawAmount);
+        var cat = document.getElementById('txCategorySelect').value || 'عام';
+        var amount = parseNum(document.getElementById('amountInput').value);
         var note = document.getElementById('noteInput').value.trim();
         var date = document.getElementById('dateInput').value || getTodayDate();
 
@@ -879,6 +1349,8 @@
           return;
         }
 
+        setAccountCategory(account, cat);
+
         transactions.push({
           id: Date.now() + Math.floor(Math.random() * 1000),
           account: account,
@@ -888,110 +1360,159 @@
           date: date
         });
 
-        writeStoredData();
-        closeAddBox();
+        saveAll();
         updateBottomSummary();
-        if (currentAccount) {
-          renderAccountView(currentAccount);
+
+        if (keepOpenForNext) {
+          document.getElementById('amountInput').value = '';
+          document.getElementById('noteInput').value = '';
+          renderQuickNames();
+          showBanner('✅ تم الحفظ، يمكنك إضافة عملية أخرى', false);
         } else {
-          renderHome();
+          if (currentAccount) {
+            switchScreen('account');
+          } else {
+            switchScreen('home');
+          }
+          showBanner('✅ تم حفظ العملية بنجاح', false);
         }
-        showBanner('✅ تم حفظ العملية بنجاح', false);
       }
 
-      document.getElementById('fabBtn').addEventListener('click', openAddBox);
-      document.getElementById('closeAddBtn').addEventListener('click', closeAddBox);
+      function openDrawer() {
+        renderCategories();
+        document.getElementById('drawerBackdrop').style.display = 'block';
+        document.getElementById('sideDrawer').classList.add('open');
+      }
+
+      function closeDrawer() {
+        document.getElementById('drawerBackdrop').style.display = 'none';
+        document.getElementById('sideDrawer').classList.remove('open');
+      }
+
+      // دعم السحب الأفقي للتنقل بين التصنيفات في الصفحة الرئيسية
+      var touchStartX = 0;
+      var touchStartY = 0;
+      document.getElementById('homeView').addEventListener('touchstart', function(e) {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.getElementById('homeView').addEventListener('touchend', function(e) {
+        if (!e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          var idx = categories.indexOf(activeCategory);
+          if (dx < 0 && idx < categories.length - 1) {
+            activeCategory = categories[idx + 1];
+            switchScreen('home');
+          } else if (dx > 0 && idx > 0) {
+            activeCategory = categories[idx - 1];
+            switchScreen('home');
+          }
+        }
+      }, { passive: true });
+
+      // ربط الأحداث
+      document.getElementById('fabBtn').addEventListener('click', openAddScreen);
+      document.getElementById('closeAddBtn').addEventListener('click', function() {
+        switchScreen(currentAccount ? 'account' : 'home');
+      });
       document.getElementById('optDebit').addEventListener('click', function() { selectType('debit'); });
       document.getElementById('optCredit').addEventListener('click', function() { selectType('credit'); });
-      document.getElementById('saveTxBtn').addEventListener('click', saveTransaction);
-      document.getElementById('backBtn').addEventListener('click', goHome);
-      document.getElementById('searchInput').addEventListener('input', renderHome);
+      document.getElementById('saveTxBtn').addEventListener('click', function() { handleSave(false); });
+      document.getElementById('saveAndAddBtn').addEventListener('click', function() { handleSave(true); });
+
+      document.getElementById('backBtn').addEventListener('click', function() {
+        if (currentScreen === 'add' || currentScreen === 'tools') {
+          switchScreen(currentAccount ? 'account' : 'home');
+        } else if (currentScreen === 'account') {
+          currentAccount = null;
+          switchScreen('home');
+        }
+      });
 
       document.getElementById('toolsToggleBtn').addEventListener('click', function() {
-        document.getElementById('inlineAddBox').style.display = 'none';
-        var tBox = document.getElementById('inlineToolsBox');
-        tBox.style.display = (tBox.style.display === 'block') ? 'none' : 'block';
-        window.scrollTo(0, 0);
+        switchScreen('tools');
       });
 
       document.getElementById('closeToolsBtn').addEventListener('click', function() {
-        document.getElementById('inlineToolsBox').style.display = 'none';
+        switchScreen(currentAccount ? 'account' : 'home');
       });
+
+      document.getElementById('drawerOpenBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('addCategoryBtn').addEventListener('click', function() {
+        var inp = document.getElementById('newCategoryInput');
+        var name = inp.value.trim();
+        if (!name) return;
+        if (categories.indexOf(name) === -1) {
+          categories.push(name);
+          saveAll();
+          renderCategories();
+          showBanner('✅ تمت إضافة التصنيف', false);
+        }
+        inp.value = '';
+      });
+
+      document.getElementById('accountCategorySelect').addEventListener('change', function(e) {
+        if (!currentAccount) return;
+        setAccountCategory(currentAccount, e.target.value);
+        renderCategories();
+        showBanner('تم تحديث تصنيف الحساب', false);
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderHome);
 
       document.getElementById('delAccBtn').addEventListener('click', function() {
         if (!currentAccount) return;
-        transactions = transactions.filter(function(t) {
-          return t.account !== currentAccount;
-        });
-        writeStoredData();
-        goHome();
+        transactions = transactions.filter(function(t) { return t.account !== currentAccount; });
+        delete accountCategories[currentAccount];
+        currentAccount = null;
+        saveAll();
         updateBottomSummary();
+        switchScreen('home');
         showBanner('تم حذف الحساب وعملياته', false);
       });
 
       document.getElementById('shareWaBtn').addEventListener('click', function() {
         if (!currentAccount) return;
         var accTxs = transactions.filter(function(t) { return t.account === currentAccount; });
-        var debit = 0, credit = 0;
+        var debit = 0, credit = 0, runNet = 0;
+        var lines = '';
         for (var i = 0; i < accTxs.length; i++) {
-          var amt = Number(accTxs[i].amount) || 0;
-          if (accTxs[i].type === 'debit') debit += amt;
-          else credit += amt;
+          var t = accTxs[i];
+          var amt = Number(t.amount) || 0;
+          if (t.type === 'debit') { debit += amt; runNet += amt; }
+          else { credit += amt; runNet -= amt; }
+          lines += '- ' + t.date + ': ' + (t.type === 'debit' ? 'عليه' : 'له') + ' ' + formatNum(amt) + ' (' + (t.note || '-') + ') | الرصيد: ' + formatSignedBalance(runNet) + '\n';
         }
         var net = debit - credit;
-        var status = net > 0 ? 'عليه (مطلوب): ' + formatNum(net) : net < 0 ? 'له (رصيد): ' + formatNum(Math.abs(net)) : 'متوازن (0)';
-
-        var msg = '*كشف حساب*\n';
-        msg += 'الاسم: *' + currentAccount + '*\n';
-        msg += 'إجمالي عليه: ' + formatNum(debit) + '\n';
-        msg += 'إجمالي له: ' + formatNum(credit) + '\n';
-        msg += '*الصافي: ' + status + '*\n';
-        msg += '------------------\nالعمليات:\n';
-        for (var j = 0; j < accTxs.length; j++) {
-          var t = accTxs[j];
-          msg += '- ' + t.date + ': ' + (t.type === 'debit' ? 'عليه' : 'له') + ' ' + formatNum(t.amount) + ' (' + (t.note || '-') + ')\n';
-        }
+        var msg = '*كشف حساب*\nالاسم: *' + currentAccount + '*\nإجمالي عليه: ' + formatNum(debit) + '\nإجمالي له: ' + formatNum(credit) + '\n*الصافي: ' + formatSignedBalance(net) + '*\n------------------\nالعمليات:\n' + lines;
         window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
       });
 
-      document.getElementById('exportCsvBtn').addEventListener('click', function() {
-        if (transactions.length === 0) {
-          showBanner('لا توجد بيانات لتصديرها', true);
-          return;
-        }
-        try {
-          var csv = '\uFEFFالاسم,النوع,المبلغ,البيان,التاريخ\n';
-          for (var i = 0; i < transactions.length; i++) {
-            var t = transactions[i];
-            var typeAr = t.type === 'debit' ? 'عليه' : 'له';
-            csv += '"' + t.account + '","' + typeAr + '",' + t.amount + ',"' + (t.note || '') + '","' + t.date + '"\n';
-          }
-          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'dalil_hisabat_' + getTodayDate() + '.csv';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        } catch (e) {
-          showBanner('تعذر التصدير', true);
-        }
-      });
-
       document.getElementById('backupJsonBtn').addEventListener('click', function() {
-        try {
-          var blob = new Blob([JSON.stringify(transactions, null, 2)], { type: 'application/json' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'backup_hisabat_' + getTodayDate() + '.json';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        } catch (e) {
-          showBanner('تعذر حفظ النسخة', true);
-        }
+        var payload = {
+          version: 7,
+          exportedAt: new Date().toISOString(),
+          transactions: transactions,
+          categories: categories,
+          accountCategories: accountCategories
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'dalil_backup_' + getTodayDate() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showBanner('✅ تم حفظ النسخة الاحتياطية', false);
       });
 
       document.getElementById('restoreTriggerBtn').addEventListener('click', function() {
@@ -1004,27 +1525,86 @@
         var reader = new FileReader();
         reader.onload = function(e) {
           try {
-            var data = JSON.parse(e.target.result);
-            if (Array.isArray(data)) {
-              transactions = data;
-              writeStoredData();
-              document.getElementById('inlineToolsBox').style.display = 'none';
-              goHome();
-              updateBottomSummary();
-              showBanner('✅ تمت استعادة النسخة بنجاح', false);
+            var parsed = JSON.parse(e.target.result);
+            if (Array.isArray(parsed)) {
+              transactions = parsed;
+            } else if (parsed && Array.isArray(parsed.transactions)) {
+              transactions = parsed.transactions;
+              if (Array.isArray(parsed.categories) && parsed.categories.length > 0) categories = parsed.categories;
+              if (parsed.accountCategories && typeof parsed.accountCategories === 'object') accountCategories = parsed.accountCategories;
             } else {
-              showBanner('⚠️ ملف غير صالح', true);
+              showBanner('⚠️ ملف نسخة احتياطية غير صالح', true);
+              return;
             }
+            saveAll();
+            updateBottomSummary();
+            switchScreen('home');
+            showBanner('✅ تمت استعادة النسخة الاحتياطية بنجاح', false);
           } catch (err) {
-            showBanner('⚠️ خطأ في قراءة الملف', true);
+            showBanner('⚠️ تعذر قراءة ملف النسخة الاحتياطية', true);
           }
         };
         reader.readAsText(file);
       });
 
-      readStoredData();
+      document.getElementById('exportCsvBtn').addEventListener('click', function() {
+        if (transactions.length === 0) {
+          showBanner('لا توجد بيانات لتصديرها', true);
+          return;
+        }
+        var csv = '\uFEFFالاسم,التصنيف,النوع,المبلغ,البيان,التاريخ\n';
+        for (var i = 0; i < transactions.length; i++) {
+          var t = transactions[i];
+          var typeAr = t.type === 'debit' ? 'عليه' : 'له';
+          csv += '"' + t.account + '","' + getAccountCategory(t.account) + '","' + typeAr + '",' + t.amount + ',"' + (t.note || '') + '","' + t.date + '"\n';
+        }
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'dalil_hisabat_' + getTodayDate() + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      // إعداد كلمة المرور
+      document.getElementById('savePinBtn').addEventListener('click', function() {
+        var p = document.getElementById('pinSettingInput').value.trim();
+        if (!p) {
+          showBanner('⚠️ أدخل كلمة مرور أولاً أو اضغط إلغاء القفل', true);
+          return;
+        }
+        appPin = p;
+        try { localStorage.setItem(PIN_KEY, appPin); } catch (e) {}
+        showBanner('✅ تم تفعيل كلمة المرور', false);
+      });
+
+      document.getElementById('clearPinBtn').addEventListener('click', function() {
+        appPin = '';
+        document.getElementById('pinSettingInput').value = '';
+        try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+        showBanner('✅ تم إلغاء كلمة المرور', false);
+      });
+
+      document.getElementById('unlockBtn').addEventListener('click', function() {
+        var entered = document.getElementById('unlockPinInput').value;
+        if (entered === appPin) {
+          document.getElementById('lockScreen').style.display = 'none';
+          document.getElementById('unlockPinInput').value = '';
+          document.getElementById('lockError').textContent = '';
+        } else {
+          document.getElementById('lockError').textContent = 'كلمة المرور غير صحيحة';
+        }
+      });
+
+      loadAll();
       updateBottomSummary();
-      renderHome();
+      switchScreen('home');
+
+      if (appPin) {
+        document.getElementById('lockScreen').style.display = 'flex';
+      }
     })();
   </script>
 </body>
