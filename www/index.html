@@ -9,6 +9,13 @@
       box-sizing: border-box;
       font-family: Tahoma, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     body {
@@ -66,43 +73,82 @@
       margin-bottom: 12px;
     }
 
-    #exitConfirmModal {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 4500;
+      background: rgba(0,0,0,0.52);
+      z-index: 4200;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .confirm-card {
+    .modal-card {
       background: #ffffff;
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       border-radius: 14px;
       padding: 20px 16px;
       text-align: center;
-      border-top: 6px solid #6f4e37;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      border-top: 6px solid #1b4332;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
     }
 
-    .confirm-title {
+    .modal-card.brown-top {
+      border-top-color: #6f4e37;
+    }
+
+    .modal-title {
       font-size: 17px;
       font-weight: bold;
       color: #1f2421;
-      margin-bottom: 18px;
+      margin-bottom: 8px;
+      word-break: break-word;
     }
 
-    .confirm-actions {
+    .modal-sub {
+      font-size: 13px;
+      color: #6c757d;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .modal-actions-row {
       display: flex;
       gap: 10px;
+      margin-top: 8px;
     }
 
-    .confirm-yes {
-      flex: 1;
-      padding: 11px;
+    .btn-primary {
+      padding: 11px 14px;
+      border: none;
+      border-radius: 9px;
+      background: #1b4332;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-brown {
+      padding: 11px 14px;
+      border: none;
+      border-radius: 9px;
+      background: #6f4e37;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 11px 14px;
       border: none;
       border-radius: 9px;
       background: #c1121f;
@@ -112,9 +158,8 @@
       cursor: pointer;
     }
 
-    .confirm-no {
-      flex: 1;
-      padding: 11px;
+    .btn-cancel {
+      padding: 11px 14px;
       border: 1px solid #cfc4b8;
       border-radius: 9px;
       background: #f4ece4;
@@ -482,6 +527,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
+    }
+
+    .tx-card:active {
+      background: #f4ece4;
     }
 
     .tx-note {
@@ -529,17 +579,6 @@
     .badge-debit { background: #ffe5e7; color: #c1121f; }
     .badge-credit { background: #e2f5e9; color: #2b9348; }
 
-    .del-tx-btn {
-      background: #fde8e8;
-      color: #c1121f;
-      border: 1px solid #f5c2c7;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      margin-right: 4px;
-      cursor: pointer;
-    }
-
     .standalone-screen {
       display: none;
       padding: 14px 12px 30px;
@@ -583,6 +622,7 @@
 
     .form-group {
       margin-bottom: 13px;
+      text-align: right;
     }
 
     .form-group label {
@@ -777,17 +817,101 @@
       <div class="lock-title">🔒 دليل الحسابات</div>
       <div class="lock-sub">أدخل كلمة المرور لفتح التطبيق</div>
       <input type="password" id="unlockPinInput" class="lock-input" placeholder="••••" />
-      <button type="button" class="submit-btn" id="unlockBtn">دخول</button>
+      <button type="button" class="btn-primary" style="width:100%;" id="unlockBtn">دخول</button>
       <div id="lockError" style="color:#c1121f; font-size:13px; margin-top:8px; font-weight:bold;"></div>
     </div>
   </div>
 
-  <div id="exitConfirmModal">
-    <div class="confirm-card">
-      <div class="confirm-title">هل تريد الخروج من البرنامج؟</div>
-      <div class="confirm-actions">
-        <button type="button" class="confirm-yes" id="confirmExitYes">موافق</button>
-        <button type="button" class="confirm-no" id="confirmExitNo">إلغاء</button>
+  <!-- نافذة تعديل أو حذف الحساب (تظهر بالضغط المطوّل في الواجهة) -->
+  <div class="modal-backdrop" id="accountActionsModal">
+    <div class="modal-card brown-top">
+      <div class="modal-title" id="accModalTitle">👤 اسم الحساب</div>
+      <div class="modal-sub" id="accModalSub">خيارات الحساب</div>
+      <div class="modal-actions-col">
+        <button type="button" class="btn-brown" id="accModalEditBtn">✏️ تعديل الاسم والتصنيف</button>
+        <button type="button" class="btn-danger" id="accModalDeleteBtn">🗑️ حذف الحساب</button>
+        <button type="button" class="btn-cancel" id="accModalCloseBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة تعديل بيانات الحساب -->
+  <div class="modal-backdrop" id="editAccountModal">
+    <div class="modal-card">
+      <div class="modal-title">✏️ تعديل الحساب</div>
+      <div class="form-group">
+        <label>اسم العميل / الحساب</label>
+        <input type="text" id="editAccNameInput" />
+      </div>
+      <div class="form-group">
+        <label>التصنيف</label>
+        <select id="editAccCatSelect"></select>
+      </div>
+      <div class="modal-actions-row">
+        <button type="button" class="btn-primary" style="flex:1;" id="saveEditAccBtn">✅ حفظ التعديل</button>
+        <button type="button" class="btn-cancel" style="flex:1;" id="cancelEditAccBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة خيارات العملية عند الضغط عليها في العمليات -->
+  <div class="modal-backdrop" id="txActionsModal">
+    <div class="modal-card">
+      <div class="modal-title" id="txModalTitle">خيارات العملية</div>
+      <div class="modal-sub" id="txModalSub"></div>
+      <div class="modal-actions-col">
+        <button type="button" class="btn-brown" id="txModalEditBtn">✏️ تعديل العملية</button>
+        <button type="button" class="btn-danger" id="txModalDeleteBtn">🗑️ حذف العملية</button>
+        <button type="button" class="btn-cancel" id="txModalCloseBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شاشة تعديل العملية -->
+  <div class="modal-backdrop" id="editTxModal">
+    <div class="modal-card brown-top">
+      <div class="modal-title">✏️ تعديل العملية</div>
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="editTxAccInput" />
+      </div>
+      <div class="form-group">
+        <label>التصنيف</label>
+        <select id="editTxCatSelect"></select>
+      </div>
+      <div class="form-group">
+        <label>نوع العملية</label>
+        <div class="type-selector">
+          <button type="button" class="type-option" id="editOptDebit">عليه (لك)</button>
+          <button type="button" class="type-option" id="editOptCredit">له (عليك)</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>المبلغ</label>
+        <input type="text" id="editTxAmountInput" inputmode="decimal" />
+      </div>
+      <div class="form-group">
+        <label>البيان / التفاصيل</label>
+        <input type="text" id="editTxNoteInput" />
+      </div>
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="date" id="editTxDateInput" />
+      </div>
+      <div class="modal-actions-row">
+        <button type="button" class="btn-primary" style="flex:1;" id="saveEditTxBtn">✅ حفظ التعديل</button>
+        <button type="button" class="btn-cancel" style="flex:1;" id="cancelEditTxBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الخروج من البرنامج -->
+  <div class="modal-backdrop" id="exitConfirmModal">
+    <div class="modal-card brown-top">
+      <div class="modal-title">هل تريد الخروج من البرنامج؟</div>
+      <div class="modal-actions-row">
+        <button type="button" class="btn-danger" style="flex:1;" id="confirmExitYes">موافق</button>
+        <button type="button" class="btn-cancel" style="flex:1;" id="confirmExitNo">إلغاء</button>
       </div>
     </div>
   </div>
@@ -969,7 +1093,10 @@
       var accountCategories = {};
       var activeCategory = 'الكل';
       var currentAccount = null;
+      var selectedAccountForModal = null;
+      var selectedTxForModal = null;
       var selectedType = 'debit';
+      var editSelectedType = 'debit';
       var currentScreen = 'home';
       var appPin = '';
       var isHandlingPopState = false;
@@ -1082,10 +1209,29 @@
         saveAll();
       }
 
+      function fillCategorySelect(selectEl, selectedVal) {
+        selectEl.innerHTML = '';
+        for (var c = 0; c < categories.length; c++) {
+          if (categories[c] === 'الكل') continue;
+          var o = document.createElement('option');
+          o.value = categories[c];
+          o.textContent = categories[c];
+          if (selectedVal === categories[c]) o.selected = true;
+          selectEl.appendChild(o);
+        }
+      }
+
+      function initHistoryStack() {
+        try {
+          window.history.replaceState({ guard: 'root' }, '');
+          window.history.pushState({ guard: 'app' }, '');
+        } catch (e) {}
+      }
+
       function pushHistoryStep() {
         if (isHandlingPopState) return;
         try {
-          window.history.pushState({ appStep: currentScreen, acc: currentAccount }, '');
+          window.history.pushState({ guard: 'step', screen: currentScreen, acc: currentAccount }, '');
         } catch (e) {}
       }
 
@@ -1137,17 +1283,33 @@
         window.scrollTo(0, 0);
       }
 
-      function openExitModal() {
-        document.getElementById('exitConfirmModal').style.display = 'flex';
+      function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
       }
 
-      function closeExitModal() {
-        document.getElementById('exitConfirmModal').style.display = 'none';
+      function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
       }
 
       function stepBackLogic() {
         if (document.getElementById('exitConfirmModal').style.display === 'flex') {
-          closeExitModal();
+          closeModal('exitConfirmModal');
+          return;
+        }
+        if (document.getElementById('editTxModal').style.display === 'flex') {
+          closeModal('editTxModal');
+          return;
+        }
+        if (document.getElementById('txActionsModal').style.display === 'flex') {
+          closeModal('txActionsModal');
+          return;
+        }
+        if (document.getElementById('editAccountModal').style.display === 'flex') {
+          closeModal('editAccountModal');
+          return;
+        }
+        if (document.getElementById('accountActionsModal').style.display === 'flex') {
+          closeModal('accountActionsModal');
           return;
         }
         if (document.getElementById('sideDrawer').classList.contains('open')) {
@@ -1160,14 +1322,16 @@
           currentAccount = null;
           switchScreen('home', false);
         } else {
-          openExitModal();
+          openModal('exitConfirmModal');
         }
       }
 
       window.addEventListener('popstate', function() {
         isHandlingPopState = true;
         stepBackLogic();
-        pushHistoryStep();
+        try {
+          window.history.pushState({ guard: 'app' }, '');
+        } catch (e) {}
         isHandlingPopState = false;
       });
 
@@ -1240,6 +1404,47 @@
         }
       }
 
+      function openAccountActionsModal(accName) {
+        var accDebit = 0;
+        var accCredit = 0;
+        for (var i = 0; i < transactions.length; i++) {
+          if (transactions[i].account === accName) {
+            var amt = Number(transactions[i].amount) || 0;
+            if (transactions[i].type === 'debit') accDebit += amt;
+            else accCredit += amt;
+          }
+        }
+        var net = accDebit - accCredit;
+        selectedAccountForModal = accName;
+        document.getElementById('accModalTitle').textContent = '👤 ' + accName;
+        document.getElementById('accModalSub').textContent =
+          'التصنيف: ' + getAccountCategory(accName) + ' | الصافي: ' + formatSignedBalance(net);
+        openModal('accountActionsModal');
+      }
+
+      function openEditAccountModal(accName) {
+        selectedAccountForModal = accName;
+        document.getElementById('editAccNameInput').value = accName;
+        fillCategorySelect(document.getElementById('editAccCatSelect'), getAccountCategory(accName));
+        openModal('editAccountModal');
+      }
+
+      function deleteAccountByName(accName) {
+        if (!accName) return;
+        transactions = transactions.filter(function(t) { return t.account !== accName; });
+        delete accountCategories[accName];
+        if (currentAccount === accName) {
+          currentAccount = null;
+          switchScreen('home', false);
+        } else if (currentScreen === 'home') {
+          renderCategories();
+          renderHome();
+        }
+        saveAll();
+        updateBottomSummary();
+        showBanner('تم حذف الحساب وعملياته', false);
+      }
+
       function renderHome() {
         var tbody = document.getElementById('accountsTableBody');
         var query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -1279,7 +1484,62 @@
 
             var row = document.createElement('div');
             row.className = 'grid-row';
+
+            var longPressTimer = null;
+            var didLongPress = false;
+            var startX = 0;
+            var startY = 0;
+
+            function startPress(x, y) {
+              didLongPress = false;
+              startX = x;
+              startY = y;
+              clearTimeout(longPressTimer);
+              longPressTimer = setTimeout(function() {
+                didLongPress = true;
+                openAccountActionsModal(accName);
+              }, 500);
+            }
+
+            function movePress(x, y) {
+              if (Math.abs(x - startX) > 12 || Math.abs(y - startY) > 12) {
+                clearTimeout(longPressTimer);
+              }
+            }
+
+            function endPress() {
+              clearTimeout(longPressTimer);
+            }
+
+            row.addEventListener('touchstart', function(e) {
+              if (e.touches.length === 1) {
+                startPress(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }, { passive: true });
+
+            row.addEventListener('touchmove', function(e) {
+              if (e.touches.length === 1) {
+                movePress(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }, { passive: true });
+
+            row.addEventListener('touchend', endPress, { passive: true });
+            row.addEventListener('touchcancel', endPress, { passive: true });
+
+            row.addEventListener('mousedown', function(e) {
+              if (e.button === 0) startPress(e.clientX, e.clientY);
+            });
+            row.addEventListener('mousemove', function(e) {
+              movePress(e.clientX, e.clientY);
+            });
+            row.addEventListener('mouseup', endPress);
+            row.addEventListener('mouseleave', endPress);
+
             row.addEventListener('click', function() {
+              if (didLongPress) {
+                didLongPress = false;
+                return;
+              }
               currentAccount = accName;
               switchScreen('account', true);
             });
@@ -1297,21 +1557,48 @@
         }
       }
 
+      function openTxActionsModal(tx) {
+        selectedTxForModal = tx;
+        document.getElementById('txModalTitle').textContent = (tx.note || 'عملية') + ' — ' + formatNum(tx.amount);
+        document.getElementById('txModalSub').textContent =
+          (tx.type === 'debit' ? 'عليه (لك)' : 'له (عليك)') + ' | التاريخ: ' + (tx.date || '');
+        openModal('txActionsModal');
+      }
+
+      function setEditType(type) {
+        editSelectedType = type;
+        document.getElementById('editOptDebit').className = 'type-option' + (type === 'debit' ? ' selected-debit' : '');
+        document.getElementById('editOptCredit').className = 'type-option' + (type === 'credit' ? ' selected-credit' : '');
+      }
+
+      function openEditTxModal(tx) {
+        selectedTxForModal = tx;
+        document.getElementById('editTxAccInput').value = tx.account || '';
+        fillCategorySelect(document.getElementById('editTxCatSelect'), getAccountCategory(tx.account));
+        setEditType(tx.type === 'credit' ? 'credit' : 'debit');
+        document.getElementById('editTxAmountInput').value = tx.amount;
+        document.getElementById('editTxNoteInput').value = tx.note || '';
+        document.getElementById('editTxDateInput').value = tx.date || getTodayDate();
+        openModal('editTxModal');
+      }
+
+      function deleteTxById(txId, accName) {
+        transactions = transactions.filter(function(x) { return x.id !== txId; });
+        saveAll();
+        updateBottomSummary();
+        if (currentScreen === 'account' && accName) {
+          renderAccountView(accName);
+        }
+        showBanner('تم حذف العملية', false);
+      }
+
       function renderAccountView(accName) {
         document.getElementById('accViewName').textContent = '👤 ' + accName;
         var listEl = document.getElementById('txListContainer');
         listEl.innerHTML = '';
 
         var catSel = document.getElementById('accountCategorySelect');
-        catSel.innerHTML = '';
-        for (var c = 0; c < categories.length; c++) {
-          if (categories[c] === 'الكل') continue;
-          var o = document.createElement('option');
-          o.value = categories[c];
-          o.textContent = categories[c];
-          if (getAccountCategory(accName) === categories[c]) o.selected = true;
-          catSel.appendChild(o);
-        }
+        fillCategorySelect(catSel, getAccountCategory(accName));
 
         var accTxs = transactions.filter(function(t) {
           return t.account === accName;
@@ -1357,6 +1644,9 @@
             var balClass = balanceColorClass(item.balanceAfter);
             var card = document.createElement('div');
             card.className = 'tx-card';
+            card.addEventListener('click', function() {
+              openTxActionsModal(tx);
+            });
 
             var leftDiv = document.createElement('div');
             leftDiv.innerHTML =
@@ -1368,21 +1658,8 @@
             rightDiv.className = 'tx-right';
             rightDiv.innerHTML =
               '<span class="tx-amount ' + (isDebit ? 'debit' : 'credit') + '">' + formatNum(tx.amount) + '</span>' +
-              '<span class="tx-badge ' + (isDebit ? 'badge-debit' : 'badge-credit') + '">' + (isDebit ? 'عليه' : 'له') + '</span> ';
+              '<span class="tx-badge ' + (isDebit ? 'badge-debit' : 'badge-credit') + '">' + (isDebit ? 'عليه' : 'له') + '</span>';
 
-            var delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'del-tx-btn';
-            delBtn.textContent = 'حذف';
-            delBtn.addEventListener('click', function() {
-              transactions = transactions.filter(function(x) { return x.id !== tx.id; });
-              saveAll();
-              updateBottomSummary();
-              renderAccountView(accName);
-              showBanner('تم حذف العملية', false);
-            });
-
-            rightDiv.appendChild(delBtn);
             card.appendChild(leftDiv);
             card.appendChild(rightDiv);
             listEl.appendChild(card);
@@ -1519,6 +1796,129 @@
         }
       }, { passive: true });
 
+      /* أحداث نافذة خيارات الحساب بالضغط المطوّل في الواجهة */
+      document.getElementById('accModalEditBtn').addEventListener('click', function() {
+        var acc = selectedAccountForModal;
+        closeModal('accountActionsModal');
+        if (acc) openEditAccountModal(acc);
+      });
+
+      document.getElementById('accModalDeleteBtn').addEventListener('click', function() {
+        var acc = selectedAccountForModal;
+        closeModal('accountActionsModal');
+        if (acc) deleteAccountByName(acc);
+      });
+
+      document.getElementById('accModalCloseBtn').addEventListener('click', function() {
+        closeModal('accountActionsModal');
+      });
+
+      document.getElementById('saveEditAccBtn').addEventListener('click', function() {
+        var oldName = selectedAccountForModal;
+        var newName = document.getElementById('editAccNameInput').value.trim();
+        var newCat = document.getElementById('editAccCatSelect').value || 'عام';
+
+        if (!newName) {
+          showBanner('⚠️ يرجى كتابة الاسم', true);
+          return;
+        }
+
+        var oldCat = getAccountCategory(oldName);
+        if (oldName !== newName) {
+          for (var i = 0; i < transactions.length; i++) {
+            if (transactions[i].account === oldName) {
+              transactions[i].account = newName;
+            }
+          }
+          delete accountCategories[oldName];
+          if (currentAccount === oldName) currentAccount = newName;
+        }
+        accountCategories[newName] = newCat || oldCat;
+        saveAll();
+        closeModal('editAccountModal');
+
+        if (currentScreen === 'account' && currentAccount) {
+          renderAccountView(currentAccount);
+        } else {
+          renderCategories();
+          renderHome();
+        }
+        showBanner('✅ تم تعديل بيانات الحساب', false);
+      });
+
+      document.getElementById('cancelEditAccBtn').addEventListener('click', function() {
+        closeModal('editAccountModal');
+      });
+
+      /* أحداث نافذة خيارات وتعديل وحذف العملية */
+      document.getElementById('txModalEditBtn').addEventListener('click', function() {
+        var tx = selectedTxForModal;
+        closeModal('txActionsModal');
+        if (tx) openEditTxModal(tx);
+      });
+
+      document.getElementById('txModalDeleteBtn').addEventListener('click', function() {
+        var tx = selectedTxForModal;
+        closeModal('txActionsModal');
+        if (tx) deleteTxById(tx.id, tx.account);
+      });
+
+      document.getElementById('txModalCloseBtn').addEventListener('click', function() {
+        closeModal('txActionsModal');
+      });
+
+      document.getElementById('editOptDebit').addEventListener('click', function() { setEditType('debit'); });
+      document.getElementById('editOptCredit').addEventListener('click', function() { setEditType('credit'); });
+
+      document.getElementById('saveEditTxBtn').addEventListener('click', function() {
+        if (!selectedTxForModal) return;
+        var newAcc = document.getElementById('editTxAccInput').value.trim();
+        var newCat = document.getElementById('editTxCatSelect').value || 'عام';
+        var newAmt = parseNum(document.getElementById('editTxAmountInput').value);
+        var newNote = document.getElementById('editTxNoteInput').value.trim();
+        var newDate = document.getElementById('editTxDateInput').value || getTodayDate();
+
+        if (!newAcc) {
+          showBanner('⚠️ يرجى كتابة الاسم', true);
+          return;
+        }
+        if (isNaN(newAmt) || newAmt <= 0) {
+          showBanner('⚠️ يرجى إدخال مبلغ صحيح أكبر من صفر', true);
+          return;
+        }
+
+        for (var i = 0; i < transactions.length; i++) {
+          if (transactions[i].id === selectedTxForModal.id) {
+            transactions[i].account = newAcc;
+            transactions[i].type = editSelectedType;
+            transactions[i].amount = newAmt;
+            transactions[i].note = newNote;
+            transactions[i].date = newDate;
+            break;
+          }
+        }
+
+        setAccountCategory(newAcc, newCat);
+        saveAll();
+        updateBottomSummary();
+        closeModal('editTxModal');
+
+        if (currentAccount && currentAccount !== newAcc) {
+          currentAccount = newAcc;
+        }
+        if (currentScreen === 'account' && currentAccount) {
+          renderAccountView(currentAccount);
+        } else {
+          renderCategories();
+          renderHome();
+        }
+        showBanner('✅ تم تعديل العملية بنجاح', false);
+      });
+
+      document.getElementById('cancelEditTxBtn').addEventListener('click', function() {
+        closeModal('editTxModal');
+      });
+
       document.getElementById('fabBtn').addEventListener('click', openAddScreen);
       document.getElementById('closeAddBtn').addEventListener('click', function() {
         switchScreen(currentAccount ? 'account' : 'home', false);
@@ -1529,15 +1929,23 @@
       document.getElementById('saveAndAddBtn').addEventListener('click', function() { handleSave(true); });
 
       document.getElementById('backBtn').addEventListener('click', stepBackLogic);
-      document.getElementById('confirmExitNo').addEventListener('click', closeExitModal);
+      document.getElementById('confirmExitNo').addEventListener('click', function() {
+        closeModal('exitConfirmModal');
+      });
       document.getElementById('confirmExitYes').addEventListener('click', function() {
-        closeExitModal();
+        closeModal('exitConfirmModal');
+        try {
+          if (window.navigator && window.navigator.app && typeof window.navigator.app.exitApp === 'function') {
+            window.navigator.app.exitApp();
+            return;
+          }
+        } catch (e) {}
+        try {
+          window.history.go(-2);
+        } catch (e) {}
         try {
           window.close();
         } catch (e) {}
-        if (window.navigator && window.navigator.app && typeof window.navigator.app.exitApp === 'function') {
-          window.navigator.app.exitApp();
-        }
         showBanner('يمكنك الآن إغلاق التطبيق من شاشة التطبيقات المفتوحة', false);
       });
 
@@ -1576,14 +1984,7 @@
       document.getElementById('searchInput').addEventListener('input', renderHome);
 
       document.getElementById('delAccBtn').addEventListener('click', function() {
-        if (!currentAccount) return;
-        transactions = transactions.filter(function(t) { return t.account !== currentAccount; });
-        delete accountCategories[currentAccount];
-        currentAccount = null;
-        saveAll();
-        updateBottomSummary();
-        switchScreen('home', false);
-        showBanner('تم حذف الحساب وعملياته', false);
+        if (currentAccount) deleteAccountByName(currentAccount);
       });
 
       document.getElementById('shareWaBtn').addEventListener('click', function() {
@@ -1707,7 +2108,7 @@
       loadAll();
       updateBottomSummary();
       switchScreen('home', false);
-      pushHistoryStep();
+      initHistoryStack();
 
       if (appPin) {
         document.getElementById('lockScreen').style.display = 'flex';
